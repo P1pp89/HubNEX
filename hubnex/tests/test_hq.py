@@ -217,6 +217,9 @@ async def test_routines_are_off_unless_switched_on(make_hq):
     sched._fire = lambda agent_id, r: fired.append(r.task)
     await sched.tick()
     assert fired == ["acceso"]
+    # Written in quotes, "false" is text in YAML: it must still mean off.
+    assert [Routine(task="x", at="07:45", enabled=v).enabled for v in ("false", "no", "off", "", "true", "sì", True, False, None)] == [
+        False, False, False, False, True, True, True, False, False]
 
 
 async def test_routines_and_events_cannot_act_on_the_house(make_hq, settings):

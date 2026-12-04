@@ -274,6 +274,12 @@ class Routine:
     days: list[str] | None = None  # ["mon", "tue", ...]; None = every day
     enabled: bool = False  # off until the owner switches it on in agents.yaml
 
+    def __post_init__(self) -> None:
+        # Only a real yes switches it on: "false", "no", "off" written in quotes are text in YAML,
+        # and any text would otherwise count as on.
+        v = self.enabled
+        self.enabled = v is True or (isinstance(v, str) and v.strip().lower() in ("true", "yes", "on", "si", "sì"))
+
 
 @dataclass
 class AgentSpec:

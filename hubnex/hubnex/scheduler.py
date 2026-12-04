@@ -60,7 +60,10 @@ class Scheduler:
                     self._last_at[(spec.id, i)] = now.date()
 
     async def run(self) -> None:
-        log.info("Scheduler avviato")
+        active = [
+            f"{spec.id} {r.at or 'ogni ' + str(r.every)}" for spec in self.hq.org.agents for r in spec.routines if r.enabled
+        ]
+        log.info("Scheduler avviato. Routine accese: %s", ", ".join(active) or "nessuna")
         while True:
             try:
                 await self.tick()

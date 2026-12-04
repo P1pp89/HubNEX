@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.21.2
+- Routine: `enabled` vale acceso solo con un sì vero (`true`, o "true"/"yes"/"on"/"sì"). Prima
+  un `enabled: "false"` scritto tra virgolette era testo e accendeva la routine.
+- Il registro dell'add-on dice all'avvio quali routine sono accese.
+
 ## 1.21.1
 - Tema chiaro: il riquadro in alto della Casa diventa un'unica card bianca, con le voci divise
   da linee sottili (prima a scacchiera).
